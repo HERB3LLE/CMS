@@ -66,7 +66,7 @@ button {
   color: #777;
 }
 
-/* 인물 사진 + 설명 */
+/* 인물 사진 영역 */
 .character-row {
   display: flex;
   align-items: center;
@@ -78,24 +78,25 @@ button {
   width: 62%;
   height: 175px;
   display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+}
+
+.character-photos .photo {
+  width: 100%;
+  height: 50%;
+  min-height: 0;
+  flex: 1;
 }
 
 .photo {
   position: relative;
-  height: 100%;
   border: 1.5px solid #222;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   background: #fafafa;
-}
-
-.character-photos .photo {
-  width: 50%;
-  aspect-ratio: 1 / 1;
-  height: 175px;
 }
 
 .photo img {
@@ -171,7 +172,7 @@ button {
   background: transparent;
 }
 
-/* 의상 */
+/* 의상 사진 3:2 */
 .outfit {
   display: flex;
   align-items: center;
@@ -244,25 +245,26 @@ button {
     <p>CHARACTER / OUTFIT / DETAILS</p>
   </div>
 
-  <!-- 첫 번째 인물 사진 -->
+  <!-- 첫 번째 인물 자료 -->
   <section class="character-row">
+
     <div class="character-photos">
 
       <div class="photo">
         <div class="placeholder">
           <strong>LEFT</strong>
-          사진 1 추가
+          위쪽 사진
         </div>
-        <img alt="왼쪽 캐릭터 사진">
+        <img alt="왼쪽 캐릭터">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
 
       <div class="photo">
         <div class="placeholder">
           <strong>RIGHT</strong>
-          사진 2 추가
+          아래쪽 사진
         </div>
-        <img alt="오른쪽 캐릭터 사진">
+        <img alt="오른쪽 캐릭터">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
 
@@ -273,16 +275,18 @@ button {
       <h2 contenteditable="true">인물 사진</h2>
       <textarea placeholder="캐릭터 특징이나 설명을 적어주세요."></textarea>
     </div>
+
   </section>
 
-  <!-- 두 번째 인물 사진 -->
+  <!-- 두 번째 인물 자료 -->
   <section class="character-row">
+
     <div class="character-photos">
 
       <div class="photo">
         <div class="placeholder">
           <strong>LEFT</strong>
-          사진 1 추가
+          위쪽 사진
         </div>
         <img alt="왼쪽 캐릭터 추가 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
@@ -291,7 +295,7 @@ button {
       <div class="photo">
         <div class="placeholder">
           <strong>RIGHT</strong>
-          사진 2 추가
+          아래쪽 사진
         </div>
         <img alt="오른쪽 캐릭터 추가 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
@@ -304,9 +308,10 @@ button {
       <h2 contenteditable="true">세부 특징</h2>
       <textarea placeholder="표정, 점 위치, 입매 등 추가 설명을 적어주세요."></textarea>
     </div>
+
   </section>
 
-  <!-- 의상 사진 -->
+  <!-- 의상 자료 -->
   <section class="outfit">
 
     <div class="photo">
