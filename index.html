@@ -13,65 +13,91 @@
 
 body {
   margin: 0;
-  padding: 25px;
-  background: #f2f2f2;
-  color: #111;
+  padding: 30px 15px;
+  background: #e9e9e9;
   font-family: Arial, "Noto Sans KR", sans-serif;
+  color: #222;
 }
 
-.page {
-  max-width: 950px;
-  margin: auto;
-  padding: 30px;
-  background: white;
-}
-
-header {
+.toolbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-size: 20px;
-  margin: 0 0 5px;
-}
-
-.sub {
-  color: #999;
-  font-size: 10px;
-  letter-spacing: 1px;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 button {
-  padding: 9px 12px;
   border: 1px solid #222;
   background: white;
+  padding: 10px 18px;
   cursor: pointer;
+  font-size: 13px;
 }
 
-.character-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+.canvas {
+  width: 1200px;
+  height: 750px;
+  background: white;
+  padding: 30px 50px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
-.character {
-  display: grid;
-  grid-template-columns: 1.5fr 0.85fr;
-  gap: 12px;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-bottom: 2px solid #222;
+  padding-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 27px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.header p {
+  font-size: 11px;
+  margin: 0;
+  color: #777;
+}
+
+/* 인물 사진 영역 */
+.character-row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  height: 185px;
+}
+
+.character-photos {
+  width: 68%;
+  height: 175px;
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
 }
 
 .photo {
   position: relative;
-  aspect-ratio: 1.35 / 1;
-  border: 2px solid #111;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid #222;
   display: flex;
-  justify-content: center;
   align-items: center;
-  cursor: pointer;
+  justify-content: center;
   overflow: hidden;
+  background: #fafafa;
+}
+
+.character-photos .photo {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  height: 175px;
 }
 
 .photo img {
@@ -90,122 +116,105 @@ button {
 }
 
 .placeholder {
-  color: #aaa;
   text-align: center;
-  pointer-events: none;
+  color: #aaa;
+  font-size: 11px;
+  line-height: 2;
 }
 
-.placeholder b {
+.placeholder strong {
   display: block;
-  font-size: 25px;
-  font-weight: 300;
+  color: #777;
+  font-size: 13px;
+  letter-spacing: 1px;
 }
 
-.placeholder span {
-  font-size: 10px;
-}
-
-.photo input {
-  display: none;
-}
-
-.change {
+.upload {
   position: absolute;
-  bottom: 5px;
-  right: 5px;
-  padding: 5px;
-  background: white;
-  font-size: 9px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-}
-
-.photo:hover .change,
-.photo.has-image .change {
-  opacity: 1;
+  cursor: pointer;
 }
 
 .info {
+  flex: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  gap: 12px;
 }
 
-.field {
+.info .tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+.info h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.info textarea {
+  width: 100%;
+  height: 75px;
+  resize: none;
+  border: none;
+  border-bottom: 1px solid #bbb;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 5px 0;
+  background: transparent;
+}
+
+/* 의상 영역 */
+.outfit {
   display: flex;
   align-items: center;
-  gap: 7px;
-}
-
-.bar {
-  width: 5px;
-  height: 22px;
-  background: #999;
-  flex-shrink: 0;
-}
-
-.field input {
-  width: 100%;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.side {
-  margin-top: auto;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.outfit {
-  display: grid;
-  grid-template-columns: 1fr 150px;
-  gap: 15px;
-  margin-top: 20px;
-  align-items: center;
+  gap: 25px;
+  height: 155px;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
 }
 
 .outfit .photo {
-  aspect-ratio: 3 / 1;
+  height: 140px;
+  width: 68%;
 }
 
-footer {
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 1px solid #eee;
+.outfit .info {
+  height: 140px;
+}
+
+.footer {
   display: flex;
   justify-content: space-between;
-  color: #aaa;
-  font-size: 9px;
+  border-top: 1px solid #222;
+  padding-top: 10px;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-@media(max-width:650px) {
+@media print {
   body {
+    background: white;
     padding: 0;
   }
 
-  .page {
-    padding: 18px 12px;
+  .toolbar {
+    display: none;
   }
 
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .character-list {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .field input {
-    font-size: 13px;
-  }
-
-  .outfit {
-    grid-template-columns: 1fr 75px;
+  .canvas {
+    width: 1200px;
+    height: 750px;
+    margin: 0;
   }
 }
 </style>
@@ -213,221 +222,168 @@ footer {
 
 <body>
 
-<main class="page">
+<div class="toolbar">
+  <button onclick="downloadPNG()">PNG 저장</button>
+  <button onclick="window.print()">인쇄하기</button>
+  <button onclick="resetAll()">초기화</button>
+</div>
 
-<header>
-  <div>
-    <h1 contenteditable="true">CHARACTER REFERENCE</h1>
-    <div class="sub" contenteditable="true">
-      COMMISSION APPLICATION MATERIAL
-    </div>
+<div class="canvas" id="capture">
+
+  <div class="header">
+    <h1>COMMISSION REFERENCE</h1>
+    <p>CHARACTER / OUTFIT / DETAILS</p>
   </div>
-
-  <div>
-    <button onclick="window.print()">PDF 저장</button>
-    <button onclick="saveImage()">PNG 저장</button>
-  </div>
-</header>
-
-<div class="character-list">
 
   <!-- 왼쪽 캐릭터 -->
-  <section class="character">
+  <section class="character-row">
 
-    <label class="photo">
-      <input type="file" accept="image/*">
-      <img>
-      <div class="placeholder">
-        <b>＋</b>
-        <span>사진 넣기</span>
+    <div class="character-photos">
+
+      <div class="photo">
+        <div class="placeholder">
+          <strong>LEFT</strong>
+          사진 추가
+        </div>
+        <img alt="왼쪽 캐릭터">
+        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
-      <span class="change">변경</span>
-    </label>
+
+      <div class="photo">
+        <div class="placeholder">
+          <strong>RIGHT</strong>
+          사진 추가
+        </div>
+        <img alt="오른쪽 캐릭터">
+        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
+      </div>
+
+    </div>
 
     <div class="info">
-      <div class="field">
-        <i class="bar"></i>
-        <input value="노유나">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input value="W 입매">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input value="입꼬리">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input value="코 옆, 볼 점">
-      </div>
-
-      <div class="side" contenteditable="true">왼</div>
+      <span class="tag">01 / CHARACTER</span>
+      <h2 contenteditable="true">인물 사진</h2>
+      <textarea placeholder="캐릭터 특징이나 설명을 적어주세요."></textarea>
     </div>
 
   </section>
 
-  <!-- 오른쪽 캐릭터 -->
-  <section class="character">
+  <!-- 두 번째 인물 사진 영역 -->
+  <section class="character-row">
 
-    <label class="photo">
-      <input type="file" accept="image/*">
-      <img>
-      <div class="placeholder">
-        <b>＋</b>
-        <span>사진 넣기</span>
+    <div class="character-photos">
+
+      <div class="photo">
+        <div class="placeholder">
+          <strong>LEFT</strong>
+          사진 추가
+        </div>
+        <img alt="왼쪽 캐릭터 추가 사진">
+        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
-      <span class="change">변경</span>
-    </label>
+
+      <div class="photo">
+        <div class="placeholder">
+          <strong>RIGHT</strong>
+          사진 추가
+        </div>
+        <img alt="오른쪽 캐릭터 추가 사진">
+        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
+      </div>
+
+    </div>
 
     <div class="info">
-      <div class="field">
-        <i class="bar"></i>
-        <input placeholder="캐릭터 이름">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input placeholder="특징 1">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input placeholder="특징 2">
-      </div>
-
-      <div class="field">
-        <i class="bar"></i>
-        <input placeholder="특징 3">
-      </div>
-
-      <div class="side" contenteditable="true">른</div>
+      <span class="tag">02 / DETAILS</span>
+      <h2 contenteditable="true">세부 특징</h2>
+      <textarea placeholder="표정, 점 위치, 입매 등 추가 설명을 적어주세요."></textarea>
     </div>
 
   </section>
+
+  <!-- 의상 -->
+  <section class="outfit">
+
+    <div class="photo">
+      <div class="placeholder">
+        <strong>OUTFIT REFERENCE</strong>
+        의상 사진 추가
+      </div>
+      <img alt="의상 참고 사진">
+      <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
+    </div>
+
+    <div class="info">
+      <span class="tag">03 / OUTFIT</span>
+      <h2 contenteditable="true">의상 및 기타</h2>
+      <textarea placeholder="의상이나 추가 요청 사항을 적어주세요."></textarea>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    <span>PERSONAL COMMISSION SHEET</span>
+    <span contenteditable="true">NAME : __________</span>
+  </div>
 
 </div>
 
-<!-- 의상 -->
-<section class="outfit">
-
-  <label class="photo">
-    <input type="file" accept="image/*">
-    <img>
-    <div class="placeholder">
-      <b>＋</b>
-      <span>의상 사진 넣기</span>
-    </div>
-    <span class="change">변경</span>
-  </label>
-
-  <div class="side" contenteditable="true">
-    의상
-  </div>
-
-</section>
-
-<footer>
-  <span>CHARACTER DETAILS</span>
-  <span>PLEASE REFER TO THE IMAGES</span>
-</footer>
-
-</main>
-
 <script>
-/* 사진 업로드 */
-document.querySelectorAll(".photo").forEach(box => {
-  const input = box.querySelector("input");
-  const img = box.querySelector("img");
+function uploadImage(input) {
+  const file = input.files[0];
+  if (!file) return;
 
-  box.addEventListener("click", () => input.click());
+  const reader = new FileReader();
 
-  input.addEventListener("change", () => {
-    const file = input.files[0];
+  reader.onload = function(e) {
+    const photo = input.parentElement;
+    const img = photo.querySelector("img");
 
-    if (!file) return;
+    img.src = e.target.result;
+    photo.classList.add("has-image");
+  };
 
-    const reader = new FileReader();
+  reader.readAsDataURL(file);
+}
 
-    reader.onload = e => {
-      img.src = e.target.result;
-      box.classList.add("has-image");
-    };
+function resetAll() {
+  if (!confirm("작성한 내용과 사진을 초기화할까요?")) return;
 
-    reader.readAsDataURL(file);
+  document.querySelectorAll(".photo").forEach(photo => {
+    photo.classList.remove("has-image");
+    photo.querySelector("img").src = "";
+    photo.querySelector("input").value = "";
   });
-});
 
-/* PNG 저장 */
-async function saveImage() {
-  const page = document.querySelector(".page");
+  document.querySelectorAll("textarea").forEach(el => {
+    el.value = "";
+  });
+}
 
-  const canvas = document.createElement("canvas");
-  const scale = 2;
+async function downloadPNG() {
+  const target = document.getElementById("capture");
 
-  canvas.width = page.offsetWidth * scale;
-  canvas.height = page.offsetHeight * scale;
-
-  const ctx = canvas.getContext("2d");
-  ctx.scale(scale, scale);
-
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, page.offsetWidth, page.offsetHeight);
-
-  ctx.font = "bold 20px Arial";
-  ctx.fillStyle = "#111";
-  ctx.fillText(
-    document.querySelector("h1").innerText,
-    30, 55
-  );
-
-  const images = document.querySelectorAll(".photo");
-
-  for (const box of images) {
-    const img = box.querySelector("img");
-
-    if (!box.classList.contains("has-image")) continue;
-
-    const image = new Image();
-    image.src = img.src;
-
-    await new Promise(resolve => image.onload = resolve);
-
-    const rect = box.getBoundingClientRect();
-    const pageRect = page.getBoundingClientRect();
-
-    const x = rect.left - pageRect.left;
-    const y = rect.top - pageRect.top;
-
-    ctx.strokeStyle = "#111";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, rect.width, rect.height);
-
-    const ratio = Math.min(
-      (rect.width - 4) / image.width,
-      (rect.height - 4) / image.height
-    );
-
-    const w = image.width * ratio;
-    const h = image.height * ratio;
-
-    ctx.drawImage(
-      image,
-      x + (rect.width - w) / 2,
-      y + (rect.height - h) / 2,
-      w, h
-    );
+  if (typeof html2canvas === "undefined") {
+    alert("PNG 저장 기능을 불러오지 못했어요. 인쇄하기를 이용해 주세요.");
+    return;
   }
+
+  const canvas = await html2canvas(target, {
+    backgroundColor: "#ffffff",
+    scale: 2,
+    width: 1200,
+    height: 750
+  });
 
   const link = document.createElement("a");
   link.download = "commission-reference.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
+
 </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 </body>
 </html>
