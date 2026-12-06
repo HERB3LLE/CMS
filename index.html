@@ -341,10 +341,8 @@ button { cursor: pointer; font-family: inherit; }
     <span>CHARACTER DATA</span>
   </div>
 
-  <!-- 왼 / A -->
   <section class="section">
     <div class="photo-pair">
-
       <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="왼 외관 사진 1">
         <div class="placeholder"><strong>＋</strong>사진 1</div>
@@ -356,7 +354,6 @@ button { cursor: pointer; font-family: inherit; }
         <div class="placeholder"><strong>＋</strong>사진 2</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
-
     </div>
 
     <div class="info">
@@ -369,10 +366,8 @@ button { cursor: pointer; font-family: inherit; }
     </div>
   </section>
 
-  <!-- 른 / B -->
   <section class="section">
     <div class="photo-pair">
-
       <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="른 외관 사진 1">
         <div class="placeholder"><strong>＋</strong>사진 1</div>
@@ -384,7 +379,6 @@ button { cursor: pointer; font-family: inherit; }
         <div class="placeholder"><strong>＋</strong>사진 2</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
-
     </div>
 
     <div class="info">
@@ -397,9 +391,7 @@ button { cursor: pointer; font-family: inherit; }
     </div>
   </section>
 
-  <!-- 의상 자료 -->
   <section class="section">
-
     <div class="photo-area outfit" onclick="handlePhotoClick(this)">
       <img alt="의상 자료">
       <div class="placeholder">
@@ -422,10 +414,8 @@ button { cursor: pointer; font-family: inherit; }
   <div class="footer">REFERENCE SHEET</div>
 </main>
 
-<!-- 사진 편집창 -->
 <div id="editor">
   <div class="editor-box">
-
     <div class="editor-heading">
       <span>사진 위치 조정</span>
       <button id="closeEditor" onclick="cancelEdit()">×</button>
@@ -453,7 +443,6 @@ button { cursor: pointer; font-family: inherit; }
   </div>
 </div>
 
-<!-- 사진 관리 메뉴 -->
 <div id="photoMenu">
   <div class="menu-box">
     <div class="menu-title">사진 관리</div>
@@ -534,17 +523,27 @@ function loadPhoto(input) {
     img.src = event.target.result;
   };
 
+  reader.onerror = function() {
+    alert('사진을 읽지 못했어요.');
+  };
+
   reader.readAsDataURL(file);
 }
 
+/* 고해상도 편집 캔버스 */
 function resetEdit() {
   zoom = 1;
   offsetX = 0;
   offsetY = 0;
   zoomInput.value = 1;
 
-  preview.width = targetWidth * 2;
-  preview.height = targetHeight * 2;
+  const qualityScale = 6;
+
+  preview.width = targetWidth * qualityScale;
+  preview.height = targetHeight * qualityScale;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   drawPreview();
 }
@@ -656,6 +655,10 @@ function editExistingPhoto() {
     document.getElementById('editor').style.display = 'flex';
   };
 
+  original.onerror = function() {
+    alert('사진을 불러오지 못했어요.');
+  };
+
   original.src = img.src;
 }
 
@@ -683,7 +686,7 @@ function deletePhoto() {
   selectedPhotoArea = null;
 }
 
-/* 줄바꿈을 유지하는 저장 기능 */
+/* 줄바꿈 유지 + 고화질 PNG 저장 */
 async function saveImage() {
   const button = document.querySelector('.toolbar button');
 
@@ -694,7 +697,6 @@ async function saveImage() {
   const displays = document.querySelectorAll('.info .text-display');
 
   try {
-    /* 저장용 표시 영역에 입력 내용을 그대로 복사 */
     textareas.forEach((textarea, index) => {
       displays[index].textContent = textarea.value;
       textarea.style.display = 'none';
@@ -706,14 +708,16 @@ async function saveImage() {
     const result = await html2canvas(
       document.getElementById('canvas'),
       {
-        scale: 2,
+        scale: 3,
         backgroundColor: '#ffffff',
         width: 1000,
-        height: 750
+        height: 750,
+        useCORS: true,
+        imageTimeout: 0,
+        logging: false
       }
     );
 
-    /* 원래 입력창 복구 */
     textareas.forEach((textarea, index) => {
       textarea.style.display = 'block';
       displays[index].style.display = 'none';
