@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Commission Reference</title>
+<title>커미션 자료 정리</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
 * {
@@ -13,218 +14,183 @@
 
 body {
   margin: 0;
-  padding: 30px 15px;
+  padding: 20px;
   background: #e9e9e9;
-  font-family: Arial, "Noto Sans KR", sans-serif;
-  color: #222;
+  font-family: Arial, sans-serif;
+  color: #333;
 }
 
 .toolbar {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
-button {
-  border: 1px solid #222;
-  background: white;
-  padding: 10px 18px;
-  cursor: pointer;
+.toolbar button {
+  border: 0;
+  padding: 11px 18px;
+  background: #333;
+  color: white;
+  border-radius: 5px;
   font-size: 13px;
+  cursor: pointer;
 }
 
-.canvas {
+#canvas {
   width: 1000px;
   height: 750px;
+  margin: 0 auto;
+  padding: 32px 38px;
   background: white;
-  padding: 30px 40px;
-  margin: auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 16px;
   overflow: hidden;
 }
 
 .header {
+  height: 40px;
+  flex-shrink: 0;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: end;
-  border-bottom: 2px solid #222;
-  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
 }
 
-.header h1 {
-  font-size: 25px;
-  margin: 0;
+.header input {
+  border: none;
+  outline: none;
+  font-size: 21px;
+  font-weight: bold;
+  width: 60%;
+  color: #333;
+  background: transparent;
+}
+
+.header span {
+  font-size: 11px;
+  color: #999;
   letter-spacing: 2px;
 }
 
-.header p {
-  font-size: 10px;
-  margin: 0;
-  color: #777;
-}
-
-/* 인물 사진 영역 */
-.character-row {
+.section {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  height: 185px;
-}
-
-.character-photos {
-  width: 62%;
-  height: 175px;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.character-photos .photo {
-  width: 100%;
-  height: 50%;
+  gap: 22px;
+  height: 195px;
   min-height: 0;
-  flex: 1;
+  flex-shrink: 0;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 14px;
 }
 
-.photo {
+.photo-area {
+  width: 195px;
+  height: 180px;
+  flex-shrink: 0;
   position: relative;
-  border: 1.5px solid #222;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
   overflow: hidden;
-  background: #fafafa;
+  cursor: pointer;
 }
 
-.photo img {
+.photo-area.outfit {
+  width: 270px;
+  height: 180px;
+}
+
+.photo-area img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: none;
 }
 
-.photo.has-image img {
-  display: block;
-}
-
-.photo.has-image .placeholder {
-  display: none;
-}
-
-.placeholder {
-  text-align: center;
+.photo-area .placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
   color: #aaa;
-  font-size: 11px;
-  line-height: 2;
+  font-size: 12px;
+  pointer-events: none;
 }
 
 .placeholder strong {
-  display: block;
-  color: #777;
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: 25px;
+  font-weight: 300;
 }
 
-.upload {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
+.photo-area input {
+  display: none;
 }
 
 .info {
   flex: 1;
   min-width: 0;
-  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
+  gap: 9px;
 }
 
-.info .tag {
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 25px;
+}
+
+.section-title input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  width: 180px;
+}
+
+.section-title span {
   font-size: 10px;
-  letter-spacing: 2px;
-  color: #888;
-}
-
-.info h2 {
-  font-size: 20px;
-  margin: 0;
+  color: #aaa;
+  letter-spacing: 1px;
 }
 
 .info textarea {
   width: 100%;
-  height: 75px;
+  height: 135px;
   resize: none;
-  border: none;
-  border-bottom: 1px solid #bbb;
+  border: 1px solid #e5e5e5;
   outline: none;
+  padding: 12px;
   font-family: inherit;
   font-size: 12px;
-  line-height: 1.7;
-  padding: 5px 0;
-  background: transparent;
-}
-
-/* 의상 사진 3:2 */
-.outfit {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  height: 155px;
-  border-top: 1px solid #ddd;
-  padding-top: 12px;
-}
-
-.outfit .photo {
-  width: 62%;
-  height: 140px;
-  flex-shrink: 0;
-}
-
-.outfit .info {
-  height: 140px;
+  line-height: 1.8;
+  color: #555;
+  background: #fafafa;
 }
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #222;
-  padding-top: 10px;
-  color: #888;
+  margin-top: auto;
+  text-align: right;
   font-size: 10px;
-  letter-spacing: 1px;
+  color: #bbb;
+  letter-spacing: 2px;
 }
 
-@media (max-width: 1020px) {
-  .canvas {
-    transform: scale(calc((100vw - 30px) / 1000));
-    transform-origin: top left;
-    margin-bottom: calc((750px * ((100vw - 30px) / 1000)) - 750px);
-  }
-}
-
-@media print {
+@media (max-width: 700px) {
   body {
-    background: white;
-    padding: 0;
+    padding: 10px;
   }
 
-  .toolbar {
-    display: none;
-  }
-
-  .canvas {
-    width: 1000px;
-    height: 750px;
-    margin: 0;
-    transform: none;
+  #canvas {
+    margin-left: 0;
   }
 }
 </style>
@@ -233,166 +199,161 @@ button {
 <body>
 
 <div class="toolbar">
-  <button onclick="downloadPNG()">PNG 저장</button>
-  <button onclick="window.print()">인쇄하기</button>
-  <button onclick="resetAll()">초기화</button>
+  <button onclick="saveImage()">PNG 저장</button>
+  <button onclick="window.location.reload()">초기화</button>
 </div>
 
-<div class="canvas" id="capture">
+<main id="canvas">
 
   <div class="header">
-    <h1>COMMISSION REFERENCE</h1>
-    <p>CHARACTER / OUTFIT / DETAILS</p>
+    <input value="COMMISSION REFERENCE" aria-label="제목">
+    <span>CHARACTER DATA</span>
   </div>
 
-  <!-- 첫 번째 인물 자료 -->
-  <section class="character-row">
-
-    <div class="character-photos">
-
-      <div class="photo">
-        <div class="placeholder">
-          <strong>LEFT</strong>
-          위쪽 사진
-        </div>
-        <img alt="왼쪽 캐릭터">
-        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
+  <!-- 왼 외관 자료 -->
+  <section class="section">
+    <label class="photo-area" onclick="openUpload(this)">
+      <img alt="왼 외관 자료">
+      <div class="placeholder">
+        <strong>＋</strong>
+        사진 추가
       </div>
-
-      <div class="photo">
-        <div class="placeholder">
-          <strong>RIGHT</strong>
-          아래쪽 사진
-        </div>
-        <img alt="오른쪽 캐릭터">
-        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
-      </div>
-
-    </div>
+      <input type="file" accept="image/*" onchange="loadPhoto(this)">
+    </label>
 
     <div class="info">
-      <span class="tag">01 / CHARACTER</span>
-      <h2 contenteditable="true">인물 사진</h2>
-      <textarea placeholder="캐릭터 특징이나 설명을 적어주세요."></textarea>
+      <div class="section-title">
+        <input value="왼 외관 자료">
+        <span>LEFT CHARACTER</span>
+      </div>
+      <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
-  <!-- 두 번째 인물 자료 -->
-  <section class="character-row">
-
-    <div class="character-photos">
-
-      <div class="photo">
-        <div class="placeholder">
-          <strong>LEFT</strong>
-          위쪽 사진
-        </div>
-        <img alt="왼쪽 캐릭터 추가 사진">
-        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
+  <!-- 른 외관 자료 -->
+  <section class="section">
+    <label class="photo-area" onclick="openUpload(this)">
+      <img alt="른 외관 자료">
+      <div class="placeholder">
+        <strong>＋</strong>
+        사진 추가
       </div>
-
-      <div class="photo">
-        <div class="placeholder">
-          <strong>RIGHT</strong>
-          아래쪽 사진
-        </div>
-        <img alt="오른쪽 캐릭터 추가 사진">
-        <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
-      </div>
-
-    </div>
+      <input type="file" accept="image/*" onchange="loadPhoto(this)">
+    </label>
 
     <div class="info">
-      <span class="tag">02 / DETAILS</span>
-      <h2 contenteditable="true">세부 특징</h2>
-      <textarea placeholder="표정, 점 위치, 입매 등 추가 설명을 적어주세요."></textarea>
+      <div class="section-title">
+        <input value="른 외관 자료">
+        <span>RIGHT CHARACTER</span>
+      </div>
+      <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
   <!-- 의상 자료 -->
-  <section class="outfit">
-
-    <div class="photo">
+  <section class="section">
+    <label class="photo-area outfit" onclick="openUpload(this)">
+      <img alt="의상 자료">
       <div class="placeholder">
-        <strong>OUTFIT REFERENCE</strong>
-        의상 사진 추가
+        <strong>＋</strong>
+        사진 추가
+        <span>3 : 2</span>
       </div>
-      <img alt="의상 참고 사진">
-      <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
-    </div>
+      <input type="file" accept="image/*" onchange="loadPhoto(this)">
+    </label>
 
     <div class="info">
-      <span class="tag">03 / OUTFIT</span>
-      <h2 contenteditable="true">의상 및 기타</h2>
-      <textarea placeholder="의상이나 추가 요청 사항을 적어주세요."></textarea>
+      <div class="section-title">
+        <input value="의상 자료">
+        <span>OUTFIT</span>
+      </div>
+      <textarea placeholder="의상 관련 설명이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
-  <div class="footer">
-    <span>PERSONAL COMMISSION SHEET</span>
-    <span contenteditable="true">NAME : __________</span>
-  </div>
+  <div class="footer">REFERENCE SHEET</div>
 
-</div>
+</main>
 
 <script>
-function uploadImage(input) {
+function openUpload(area) {
+  area.querySelector('input[type="file"]').click();
+}
+
+function loadPhoto(input) {
   const file = input.files[0];
   if (!file) return;
+
+  const area = input.closest('.photo-area');
+  const img = area.querySelector('img');
+  const placeholder = area.querySelector('.placeholder');
 
   const reader = new FileReader();
 
   reader.onload = function(e) {
-    const photo = input.parentElement;
-    const img = photo.querySelector("img");
-
     img.src = e.target.result;
-    photo.classList.add("has-image");
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
   };
 
   reader.readAsDataURL(file);
 }
 
-function resetAll() {
-  if (!confirm("작성한 내용과 사진을 초기화할까요?")) return;
+async function saveImage() {
+  const canvasElement = document.getElementById('canvas');
+  const button = document.querySelector('.toolbar button');
 
-  document.querySelectorAll(".photo").forEach(photo => {
-    photo.classList.remove("has-image");
-    photo.querySelector("img").src = "";
-    photo.querySelector("input").value = "";
-  });
+  button.textContent = '이미지 만드는 중...';
+  button.disabled = true;
 
-  document.querySelectorAll("textarea").forEach(el => {
-    el.value = "";
-  });
-}
+  try {
+    if (!window.html2canvas) {
+      throw new Error('이미지 저장 기능을 불러오지 못했습니다.');
+    }
 
-async function downloadPNG() {
-  const target = document.getElementById("capture");
+    const result = await html2canvas(canvasElement, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      width: 1000,
+      height: 750
+    });
 
-  if (typeof html2canvas === "undefined") {
-    alert("PNG 저장 기능을 불러오지 못했어요.");
-    return;
+    result.toBlob(function(blob) {
+      if (!blob) {
+        alert('이미지를 만드는 데 실패했습니다.');
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'commission-reference.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // iPhone 등에서 다운로드가 지원되지 않는 경우 이미지 열기
+      setTimeout(function() {
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.open(url, '_blank');
+        }
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }, 500);
+
+      button.textContent = 'PNG 저장';
+      button.disabled = false;
+    }, 'image/png');
+
+  } catch (error) {
+    alert('저장에 실패했어요. 페이지를 새로고침한 뒤 다시 시도해주세요.');
+    button.textContent = 'PNG 저장';
+    button.disabled = false;
   }
-
-  const canvas = await html2canvas(target, {
-    backgroundColor: "#ffffff",
-    scale: 2,
-    width: 1000,
-    height: 750
-  });
-
-  const link = document.createElement("a");
-  link.download = "commission-reference.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
 }
 </script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 </body>
 </html>
