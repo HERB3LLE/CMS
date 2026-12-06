@@ -25,6 +25,11 @@ body {
   margin-bottom: 18px;
 }
 
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .toolbar button {
   border: 0;
   padding: 11px 18px;
@@ -32,7 +37,6 @@ body {
   color: white;
   border-radius: 5px;
   font-size: 13px;
-  cursor: pointer;
 }
 
 #canvas {
@@ -83,13 +87,11 @@ body {
   padding-bottom: 14px;
 }
 
-/* 외관 자료: 정사각형 두 장을 좌우로 배치 */
 .photo-pair {
   width: 360px;
   height: 180px;
   flex-shrink: 0;
   display: flex;
-  gap: 0;
   background: #f5f5f5;
   border: 1px solid #ddd;
   overflow: hidden;
@@ -119,7 +121,7 @@ body {
 .photo-area img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: none;
 }
 
@@ -198,6 +200,100 @@ body {
   letter-spacing: 2px;
 }
 
+/* 사진 편집창 */
+#editor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.75);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.editor-box {
+  width: min(100%, 570px);
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#closeEditor {
+  border: 0;
+  background: none;
+  font-size: 22px;
+  color: #777;
+}
+
+.preview-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #eee;
+  padding: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.editor-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  margin: 12px 0;
+}
+
+.zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.zoom-row input {
+  flex: 1;
+  accent-color: #333;
+}
+
+.editor-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.editor-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #333;
+  font-size: 13px;
+}
+
+.editor-buttons .apply {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
 @media (max-width: 700px) {
   body { padding: 10px; }
   #canvas { margin-left: 0; }
@@ -221,25 +317,24 @@ body {
 
   <!-- 왼 외관 자료 -->
   <section class="section">
-
     <div class="photo-pair">
-      <label class="photo-area" onclick="openUpload(this)">
+
+      <div class="photo-area" onclick="openUpload(this)">
         <img alt="왼 외관 사진 1">
         <div class="placeholder">
-          <strong>＋</strong>
-          사진 1
+          <strong>＋</strong>사진 1
         </div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
-      </label>
+      </div>
 
-      <label class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="openUpload(this)">
         <img alt="왼 외관 사진 2">
         <div class="placeholder">
-          <strong>＋</strong>
-          사진 2
+          <strong>＋</strong>사진 2
         </div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
-      </label>
+      </div>
+
     </div>
 
     <div class="info">
@@ -249,30 +344,28 @@ body {
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
   <!-- 른 외관 자료 -->
   <section class="section">
-
     <div class="photo-pair">
-      <label class="photo-area" onclick="openUpload(this)">
+
+      <div class="photo-area" onclick="openUpload(this)">
         <img alt="른 외관 사진 1">
         <div class="placeholder">
-          <strong>＋</strong>
-          사진 1
+          <strong>＋</strong>사진 1
         </div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
-      </label>
+      </div>
 
-      <label class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="openUpload(this)">
         <img alt="른 외관 사진 2">
         <div class="placeholder">
-          <strong>＋</strong>
-          사진 2
+          <strong>＋</strong>사진 2
         </div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
-      </label>
+      </div>
+
     </div>
 
     <div class="info">
@@ -282,21 +375,19 @@ body {
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
   <!-- 의상 자료 -->
   <section class="section">
 
-    <label class="photo-area outfit" onclick="openUpload(this)">
+    <div class="photo-area outfit" onclick="openUpload(this)">
       <img alt="의상 자료">
       <div class="placeholder">
-        <strong>＋</strong>
-        의상 사진
+        <strong>＋</strong>의상 사진
         <span>3 : 2</span>
       </div>
       <input type="file" accept="image/*" onchange="loadPhoto(this)">
-    </label>
+    </div>
 
     <div class="info">
       <div class="section-title">
@@ -305,43 +396,234 @@ body {
       </div>
       <textarea placeholder="의상 관련 설명이나 참고할 내용을 적어주세요."></textarea>
     </div>
-
   </section>
 
   <div class="footer">REFERENCE SHEET</div>
-
 </main>
 
+<!-- 사진 편집창 -->
+<div id="editor">
+  <div class="editor-box">
+
+    <div class="editor-heading">
+      <span>사진 위치 조정</span>
+      <button id="closeEditor" onclick="cancelEdit()">×</button>
+    </div>
+
+    <div class="preview-wrap">
+      <canvas id="preview"></canvas>
+    </div>
+
+    <div class="editor-hint">
+      사진을 드래그해서 위치를 조정할 수 있어요.
+    </div>
+
+    <div class="zoom-row">
+      <span>축소</span>
+      <input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+      <span>확대</span>
+    </div>
+
+    <div class="editor-buttons">
+      <button onclick="resetEdit()">초기화</button>
+      <button onclick="cancelEdit()">취소</button>
+      <button class="apply" onclick="applyEdit()">적용</button>
+    </div>
+
+  </div>
+</div>
+
 <script>
+let currentArea = null;
+let currentImage = null;
+let currentFileInput = null;
+
+let zoom = 1;
+let offsetX = 0;
+let offsetY = 0;
+
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+
+let targetWidth = 180;
+let targetHeight = 180;
+
+const preview = document.getElementById('preview');
+const ctx = preview.getContext('2d');
+const zoomInput = document.getElementById('zoom');
+
 function openUpload(area) {
-  area.querySelector('input[type="file"]').click();
+  const input = area.querySelector('input[type="file"]');
+  input.click();
 }
 
 function loadPhoto(input) {
-  const file = input.files[0];
+  const file = input.files?.[0];
   if (!file) return;
 
+  if (!file.type.startsWith('image/')) {
+    alert('이미지 파일만 첨부할 수 있어요.');
+    input.value = '';
+    return;
+  }
+
   const area = input.closest('.photo-area');
-  const img = area.querySelector('img');
-  const placeholder = area.querySelector('.placeholder');
+
+  currentArea = area;
+  currentFileInput = input;
+
+  targetWidth = area.classList.contains('outfit') ? 270 : 180;
+  targetHeight = 180;
 
   const reader = new FileReader();
 
-  reader.onload = function(e) {
-    img.src = e.target.result;
-    img.style.display = 'block';
-    placeholder.style.display = 'none';
+  reader.onload = function(event) {
+    const img = new Image();
+
+    img.onload = function() {
+      currentImage = img;
+      resetEdit();
+      document.getElementById('editor').style.display = 'flex';
+    };
+
+    img.onerror = function() {
+      alert('사진을 불러오지 못했어요.');
+    };
+
+    img.src = event.target.result;
+  };
+
+  reader.onerror = function() {
+    alert('파일을 읽지 못했어요.');
   };
 
   reader.readAsDataURL(file);
 }
 
+function resetEdit() {
+  zoom = 1;
+  offsetX = 0;
+  offsetY = 0;
+
+  zoomInput.value = 1;
+
+  preview.width = targetWidth * 2;
+  preview.height = targetHeight * 2;
+
+  drawPreview();
+}
+
+function drawPreview() {
+  if (!currentImage) return;
+
+  const W = preview.width;
+  const H = preview.height;
+
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  const baseScale = Math.max(
+    W / currentImage.width,
+    H / currentImage.height
+  );
+
+  const scale = baseScale * zoom;
+
+  const drawWidth = currentImage.width * scale;
+  const drawHeight = currentImage.height * scale;
+
+  const x = (W - drawWidth) / 2 + offsetX;
+  const y = (H - drawHeight) / 2 + offsetY;
+
+  ctx.drawImage(
+    currentImage,
+    x,
+    y,
+    drawWidth,
+    drawHeight
+  );
+}
+
+zoomInput.addEventListener('input', function() {
+  zoom = Number(this.value);
+  drawPreview();
+});
+
+preview.addEventListener('pointerdown', function(e) {
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  preview.setPointerCapture(e.pointerId);
+});
+
+preview.addEventListener('pointermove', function(e) {
+  if (!dragging) return;
+
+  const rect = preview.getBoundingClientRect();
+
+  const scaleX = preview.width / rect.width;
+  const scaleY = preview.height / rect.height;
+
+  offsetX += (e.clientX - lastX) * scaleX;
+  offsetY += (e.clientY - lastY) * scaleY;
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+
+  drawPreview();
+});
+
+preview.addEventListener('pointerup', function() {
+  dragging = false;
+});
+
+preview.addEventListener('pointercancel', function() {
+  dragging = false;
+});
+
+function applyEdit() {
+  if (!currentArea) return;
+
+  const img = currentArea.querySelector('img');
+  const placeholder = currentArea.querySelector('.placeholder');
+
+  img.src = preview.toDataURL('image/png');
+  img.style.display = 'block';
+  placeholder.style.display = 'none';
+
+  document.getElementById('editor').style.display = 'none';
+
+  currentImage = null;
+  currentArea = null;
+  currentFileInput = null;
+}
+
+function cancelEdit() {
+  document.getElementById('editor').style.display = 'none';
+
+  if (currentFileInput) {
+    currentFileInput.value = '';
+  }
+
+  currentImage = null;
+  currentArea = null;
+  currentFileInput = null;
+}
+
 async function saveImage() {
   const button = document.querySelector('.toolbar button');
+
   button.textContent = '이미지 만드는 중...';
   button.disabled = true;
 
   try {
+    if (!window.html2canvas) {
+      throw new Error('저장 기능을 불러오지 못했습니다.');
+    }
+
     const result = await html2canvas(
       document.getElementById('canvas'),
       {
@@ -362,8 +644,10 @@ async function saveImage() {
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
+
       link.href = url;
       link.download = 'commission-reference.png';
+
       document.body.appendChild(link);
       link.click();
       link.remove();
