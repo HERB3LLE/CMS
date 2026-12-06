@@ -174,10 +174,11 @@ button { cursor: pointer; font-family: inherit; }
   letter-spacing: 1px;
 }
 
-.info textarea {
+.info textarea,
+.info .text-display {
   width: 100%;
   height: 135px;
-  resize: none;
+  min-height: 135px;
   border: 1px solid #e5e5e5;
   outline: none;
   padding: 12px;
@@ -186,6 +187,18 @@ button { cursor: pointer; font-family: inherit; }
   line-height: 1.8;
   color: #555;
   background: #fafafa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  margin: 0;
+}
+
+.info textarea {
+  resize: none;
+}
+
+.info .text-display {
+  display: none;
 }
 
 .footer {
@@ -311,11 +324,6 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .menu-button.delete { color: #c44; }
-
-@media (max-width: 700px) {
-  body { padding: 10px; }
-  #canvas { margin-left: 0; }
-}
 </style>
 </head>
 
@@ -329,7 +337,7 @@ button { cursor: pointer; font-family: inherit; }
 <main id="canvas">
 
   <div class="header">
-    <input value="COMMISSION REFERENCE" aria-label="제목">
+    <input value="COMMISSION REFERENCE">
     <span>CHARACTER DATA</span>
   </div>
 
@@ -357,6 +365,7 @@ button { cursor: pointer; font-family: inherit; }
         <span>LEFT CHARACTER</span>
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
+      <div class="text-display"></div>
     </div>
   </section>
 
@@ -384,6 +393,7 @@ button { cursor: pointer; font-family: inherit; }
         <span>RIGHT CHARACTER</span>
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
+      <div class="text-display"></div>
     </div>
   </section>
 
@@ -405,6 +415,7 @@ button { cursor: pointer; font-family: inherit; }
         <span>OUTFIT</span>
       </div>
       <textarea placeholder="의상 관련 설명이나 참고할 내용을 적어주세요."></textarea>
+      <div class="text-display"></div>
     </div>
   </section>
 
@@ -475,8 +486,7 @@ const ctx = preview.getContext('2d');
 const zoomInput = document.getElementById('zoom');
 
 function openUpload(area) {
-  const input = area.querySelector('input[type="file"]');
-  input.click();
+  area.querySelector('input[type="file"]').click();
 }
 
 function handlePhotoClick(area) {
@@ -500,12 +510,10 @@ function loadPhoto(input) {
     return;
   }
 
-  const area = input.closest('.photo-area');
-
-  currentArea = area;
+  currentArea = input.closest('.photo-area');
   currentFileInput = input;
 
-  targetWidth = area.classList.contains('outfit') ? 270 : 180;
+  targetWidth = currentArea.classList.contains('outfit') ? 270 : 180;
   targetHeight = 180;
 
   const reader = new FileReader();
@@ -524,10 +532,6 @@ function loadPhoto(input) {
     };
 
     img.src = event.target.result;
-  };
-
-  reader.onerror = function() {
-    alert('파일을 읽지 못했어요.');
   };
 
   reader.readAsDataURL(file);
@@ -587,11 +591,9 @@ preview.addEventListener('pointermove', function(e) {
   if (!dragging) return;
 
   const rect = preview.getBoundingClientRect();
-  const scaleX = preview.width / rect.width;
-  const scaleY = preview.height / rect.height;
 
-  offsetX += (e.clientX - lastX) * scaleX;
-  offsetY += (e.clientY - lastY) * scaleY;
+  offsetX += (e.clientX - lastX) * (preview.width / rect.width);
+  offsetY += (e.clientY - lastY) * (preview.height / rect.height);
 
   lastX = e.clientX;
   lastY = e.clientY;
@@ -599,13 +601,8 @@ preview.addEventListener('pointermove', function(e) {
   drawPreview();
 });
 
-preview.addEventListener('pointerup', function() {
-  dragging = false;
-});
-
-preview.addEventListener('pointercancel', function() {
-  dragging = false;
-});
+preview.addEventListener('pointerup', () => dragging = false);
+preview.addEventListener('pointercancel', () => dragging = false);
 
 function applyEdit() {
   if (!currentArea) return;
@@ -627,9 +624,7 @@ function applyEdit() {
 function cancelEdit() {
   document.getElementById('editor').style.display = 'none';
 
-  if (currentFileInput) {
-    currentFileInput.value = '';
-  }
+  if (currentFileInput) currentFileInput.value = '';
 
   currentImage = null;
   currentArea = null;
@@ -647,6 +642,7 @@ function editExistingPhoto() {
 
   currentArea = selectedPhotoArea;
   currentFileInput = null;
+
   targetWidth = selectedPhotoArea.classList.contains('outfit') ? 270 : 180;
   targetHeight = 180;
 
@@ -658,10 +654,6 @@ function editExistingPhoto() {
     currentImage = original;
     resetEdit();
     document.getElementById('editor').style.display = 'flex';
-  };
-
-  original.onerror = function() {
-    alert('사진을 불러오지 못했어요.');
   };
 
   original.src = img.src;
@@ -691,16 +683,25 @@ function deletePhoto() {
   selectedPhotoArea = null;
 }
 
+/* 줄바꿈을 유지하는 저장 기능 */
 async function saveImage() {
   const button = document.querySelector('.toolbar button');
 
   button.textContent = '이미지 만드는 중...';
   button.disabled = true;
 
+  const textareas = document.querySelectorAll('.info textarea');
+  const displays = document.querySelectorAll('.info .text-display');
+
   try {
-    if (!window.html2canvas) {
-      throw new Error('저장 기능을 불러오지 못했습니다.');
-    }
+    /* 저장용 표시 영역에 입력 내용을 그대로 복사 */
+    textareas.forEach((textarea, index) => {
+      displays[index].textContent = textarea.value;
+      textarea.style.display = 'none';
+      displays[index].style.display = 'block';
+    });
+
+    await new Promise(resolve => requestAnimationFrame(resolve));
 
     const result = await html2canvas(
       document.getElementById('canvas'),
@@ -711,6 +712,12 @@ async function saveImage() {
         height: 750
       }
     );
+
+    /* 원래 입력창 복구 */
+    textareas.forEach((textarea, index) => {
+      textarea.style.display = 'block';
+      displays[index].style.display = 'none';
+    });
 
     result.toBlob(function(blob) {
       if (!blob) {
@@ -741,6 +748,11 @@ async function saveImage() {
     }, 'image/png');
 
   } catch (error) {
+    textareas.forEach((textarea, index) => {
+      textarea.style.display = 'block';
+      displays[index].style.display = 'none';
+    });
+
     alert('저장에 실패했습니다. 새로고침 후 다시 시도해주세요.');
     button.textContent = 'PNG 저장';
     button.disabled = false;
