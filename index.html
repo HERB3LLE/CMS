@@ -18,16 +18,13 @@ body {
   color: #333;
 }
 
+button { cursor: pointer; font-family: inherit; }
+
 .toolbar {
   display: flex;
   justify-content: center;
   gap: 10px;
   margin-bottom: 18px;
-}
-
-button {
-  cursor: pointer;
-  font-family: inherit;
 }
 
 .toolbar button {
@@ -121,8 +118,9 @@ button {
 .photo-area img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   display: none;
+  pointer-events: none;
 }
 
 .placeholder {
@@ -143,9 +141,7 @@ button {
   font-weight: 300;
 }
 
-.photo-area input {
-  display: none;
-}
+.photo-area input { display: none; }
 
 .info {
   flex: 1;
@@ -201,7 +197,7 @@ button {
 }
 
 /* 사진 편집창 */
-#editor {
+#editor, #photoMenu {
   display: none;
   position: fixed;
   inset: 0;
@@ -212,7 +208,7 @@ button {
   padding: 15px;
 }
 
-.editor-box {
+.editor-box, .menu-box {
   width: min(100%, 570px);
   background: white;
   border-radius: 10px;
@@ -294,6 +290,28 @@ button {
   border-color: #333;
 }
 
+.menu-box {
+  max-width: 320px;
+  text-align: center;
+}
+
+.menu-title {
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.menu-button {
+  width: 100%;
+  padding: 13px;
+  margin: 4px 0;
+  border: 1px solid #e5e5e5;
+  background: white;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.menu-button.delete { color: #c44; }
+
 @media (max-width: 700px) {
   body { padding: 10px; }
   #canvas { margin-left: 0; }
@@ -319,19 +337,15 @@ button {
   <section class="section">
     <div class="photo-pair">
 
-      <div class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="왼 외관 사진 1">
-        <div class="placeholder">
-          <strong>＋</strong>사진 1
-        </div>
+        <div class="placeholder"><strong>＋</strong>사진 1</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
 
-      <div class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="왼 외관 사진 2">
-        <div class="placeholder">
-          <strong>＋</strong>사진 2
-        </div>
+        <div class="placeholder"><strong>＋</strong>사진 2</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
 
@@ -350,19 +364,15 @@ button {
   <section class="section">
     <div class="photo-pair">
 
-      <div class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="른 외관 사진 1">
-        <div class="placeholder">
-          <strong>＋</strong>사진 1
-        </div>
+        <div class="placeholder"><strong>＋</strong>사진 1</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
 
-      <div class="photo-area" onclick="openUpload(this)">
+      <div class="photo-area" onclick="handlePhotoClick(this)">
         <img alt="른 외관 사진 2">
-        <div class="placeholder">
-          <strong>＋</strong>사진 2
-        </div>
+        <div class="placeholder"><strong>＋</strong>사진 2</div>
         <input type="file" accept="image/*" onchange="loadPhoto(this)">
       </div>
 
@@ -380,7 +390,7 @@ button {
   <!-- 의상 자료 -->
   <section class="section">
 
-    <div class="photo-area outfit" onclick="openUpload(this)">
+    <div class="photo-area outfit" onclick="handlePhotoClick(this)">
       <img alt="의상 자료">
       <div class="placeholder">
         <strong>＋</strong>의상 사진
@@ -429,7 +439,17 @@ button {
       <button onclick="cancelEdit()">취소</button>
       <button class="apply" onclick="applyEdit()">적용</button>
     </div>
+  </div>
+</div>
 
+<!-- 사진 관리 메뉴 -->
+<div id="photoMenu">
+  <div class="menu-box">
+    <div class="menu-title">사진 관리</div>
+    <button class="menu-button" onclick="editExistingPhoto()">수정하기</button>
+    <button class="menu-button" onclick="replacePhoto()">사진 바꾸기</button>
+    <button class="menu-button delete" onclick="deletePhoto()">삭제하기</button>
+    <button class="menu-button" onclick="closePhotoMenu()">취소</button>
   </div>
 </div>
 
@@ -437,6 +457,7 @@ button {
 let currentArea = null;
 let currentImage = null;
 let currentFileInput = null;
+let selectedPhotoArea = null;
 
 let zoom = 1;
 let offsetX = 0;
@@ -456,6 +477,17 @@ const zoomInput = document.getElementById('zoom');
 function openUpload(area) {
   const input = area.querySelector('input[type="file"]');
   input.click();
+}
+
+function handlePhotoClick(area) {
+  const img = area.querySelector('img');
+
+  if (img.style.display === 'block' && img.src) {
+    selectedPhotoArea = area;
+    document.getElementById('photoMenu').style.display = 'flex';
+  } else {
+    openUpload(area);
+  }
 }
 
 function loadPhoto(input) {
@@ -505,7 +537,6 @@ function resetEdit() {
   zoom = 1;
   offsetX = 0;
   offsetY = 0;
-
   zoomInput.value = 1;
 
   preview.width = targetWidth * 2;
@@ -521,7 +552,6 @@ function drawPreview() {
   const H = preview.height;
 
   ctx.clearRect(0, 0, W, H);
-
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
@@ -538,13 +568,7 @@ function drawPreview() {
   const x = (W - drawWidth) / 2 + offsetX;
   const y = (H - drawHeight) / 2 + offsetY;
 
-  ctx.drawImage(
-    currentImage,
-    x,
-    y,
-    drawWidth,
-    drawHeight
-  );
+  ctx.drawImage(currentImage, x, y, drawWidth, drawHeight);
 }
 
 zoomInput.addEventListener('input', function() {
@@ -563,7 +587,6 @@ preview.addEventListener('pointermove', function(e) {
   if (!dragging) return;
 
   const rect = preview.getBoundingClientRect();
-
   const scaleX = preview.width / rect.width;
   const scaleY = preview.height / rect.height;
 
@@ -611,6 +634,61 @@ function cancelEdit() {
   currentImage = null;
   currentArea = null;
   currentFileInput = null;
+}
+
+function closePhotoMenu() {
+  document.getElementById('photoMenu').style.display = 'none';
+}
+
+function editExistingPhoto() {
+  if (!selectedPhotoArea) return;
+
+  const img = selectedPhotoArea.querySelector('img');
+
+  currentArea = selectedPhotoArea;
+  currentFileInput = null;
+  targetWidth = selectedPhotoArea.classList.contains('outfit') ? 270 : 180;
+  targetHeight = 180;
+
+  closePhotoMenu();
+
+  const original = new Image();
+
+  original.onload = function() {
+    currentImage = original;
+    resetEdit();
+    document.getElementById('editor').style.display = 'flex';
+  };
+
+  original.onerror = function() {
+    alert('사진을 불러오지 못했어요.');
+  };
+
+  original.src = img.src;
+}
+
+function replacePhoto() {
+  if (!selectedPhotoArea) return;
+
+  const area = selectedPhotoArea;
+  closePhotoMenu();
+  openUpload(area);
+}
+
+function deletePhoto() {
+  if (!selectedPhotoArea) return;
+
+  const img = selectedPhotoArea.querySelector('img');
+  const placeholder = selectedPhotoArea.querySelector('.placeholder');
+  const input = selectedPhotoArea.querySelector('input');
+
+  img.removeAttribute('src');
+  img.style.display = 'none';
+  placeholder.style.display = 'flex';
+  input.value = '';
+
+  closePhotoMenu();
+  selectedPhotoArea = null;
 }
 
 async function saveImage() {
