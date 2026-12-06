@@ -4,13 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>커미션 자료 정리</title>
+<title>Commission Reference</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,7 +23,6 @@ body {
   justify-content: center;
   gap: 10px;
   margin-bottom: 18px;
-  flex-wrap: wrap;
 }
 
 .toolbar button {
@@ -86,20 +83,37 @@ body {
   padding-bottom: 14px;
 }
 
+/* 외관 자료: 정사각형 두 장을 좌우로 배치 */
+.photo-pair {
+  width: 360px;
+  height: 180px;
+  flex-shrink: 0;
+  display: flex;
+  gap: 0;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
 .photo-area {
-  width: 195px;
+  width: 180px;
   height: 180px;
   flex-shrink: 0;
   position: relative;
   background: #f5f5f5;
-  border: 1px solid #ddd;
-  overflow: hidden;
   cursor: pointer;
+  overflow: hidden;
+}
+
+.photo-area + .photo-area {
+  border-left: 1px solid #ddd;
 }
 
 .photo-area.outfit {
   width: 270px;
   height: 180px;
+  border: 1px solid #ddd;
+  flex-shrink: 0;
 }
 
 .photo-area img {
@@ -109,7 +123,7 @@ body {
   display: none;
 }
 
-.photo-area .placeholder {
+.placeholder {
   position: absolute;
   inset: 0;
   display: flex;
@@ -185,13 +199,8 @@ body {
 }
 
 @media (max-width: 700px) {
-  body {
-    padding: 10px;
-  }
-
-  #canvas {
-    margin-left: 0;
-  }
+  body { padding: 10px; }
+  #canvas { margin-left: 0; }
 }
 </style>
 </head>
@@ -200,7 +209,7 @@ body {
 
 <div class="toolbar">
   <button onclick="saveImage()">PNG 저장</button>
-  <button onclick="window.location.reload()">초기화</button>
+  <button onclick="location.reload()">초기화</button>
 </div>
 
 <main id="canvas">
@@ -212,14 +221,26 @@ body {
 
   <!-- 왼 외관 자료 -->
   <section class="section">
-    <label class="photo-area" onclick="openUpload(this)">
-      <img alt="왼 외관 자료">
-      <div class="placeholder">
-        <strong>＋</strong>
-        사진 추가
-      </div>
-      <input type="file" accept="image/*" onchange="loadPhoto(this)">
-    </label>
+
+    <div class="photo-pair">
+      <label class="photo-area" onclick="openUpload(this)">
+        <img alt="왼 외관 사진 1">
+        <div class="placeholder">
+          <strong>＋</strong>
+          사진 1
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)">
+      </label>
+
+      <label class="photo-area" onclick="openUpload(this)">
+        <img alt="왼 외관 사진 2">
+        <div class="placeholder">
+          <strong>＋</strong>
+          사진 2
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)">
+      </label>
+    </div>
 
     <div class="info">
       <div class="section-title">
@@ -228,18 +249,31 @@ body {
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
+
   </section>
 
   <!-- 른 외관 자료 -->
   <section class="section">
-    <label class="photo-area" onclick="openUpload(this)">
-      <img alt="른 외관 자료">
-      <div class="placeholder">
-        <strong>＋</strong>
-        사진 추가
-      </div>
-      <input type="file" accept="image/*" onchange="loadPhoto(this)">
-    </label>
+
+    <div class="photo-pair">
+      <label class="photo-area" onclick="openUpload(this)">
+        <img alt="른 외관 사진 1">
+        <div class="placeholder">
+          <strong>＋</strong>
+          사진 1
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)">
+      </label>
+
+      <label class="photo-area" onclick="openUpload(this)">
+        <img alt="른 외관 사진 2">
+        <div class="placeholder">
+          <strong>＋</strong>
+          사진 2
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(this)">
+      </label>
+    </div>
 
     <div class="info">
       <div class="section-title">
@@ -248,15 +282,17 @@ body {
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
     </div>
+
   </section>
 
   <!-- 의상 자료 -->
   <section class="section">
+
     <label class="photo-area outfit" onclick="openUpload(this)">
       <img alt="의상 자료">
       <div class="placeholder">
         <strong>＋</strong>
-        사진 추가
+        의상 사진
         <span>3 : 2</span>
       </div>
       <input type="file" accept="image/*" onchange="loadPhoto(this)">
@@ -269,6 +305,7 @@ body {
       </div>
       <textarea placeholder="의상 관련 설명이나 참고할 내용을 적어주세요."></textarea>
     </div>
+
   </section>
 
   <div class="footer">REFERENCE SHEET</div>
@@ -300,55 +337,49 @@ function loadPhoto(input) {
 }
 
 async function saveImage() {
-  const canvasElement = document.getElementById('canvas');
   const button = document.querySelector('.toolbar button');
-
   button.textContent = '이미지 만드는 중...';
   button.disabled = true;
 
   try {
-    if (!window.html2canvas) {
-      throw new Error('이미지 저장 기능을 불러오지 못했습니다.');
-    }
-
-    const result = await html2canvas(canvasElement, {
-      scale: 2,
-      backgroundColor: '#ffffff',
-      useCORS: true,
-      width: 1000,
-      height: 750
-    });
+    const result = await html2canvas(
+      document.getElementById('canvas'),
+      {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        width: 1000,
+        height: 750
+      }
+    );
 
     result.toBlob(function(blob) {
       if (!blob) {
-        alert('이미지를 만드는 데 실패했습니다.');
+        alert('이미지 저장에 실패했습니다.');
+        button.textContent = 'PNG 저장';
+        button.disabled = false;
         return;
       }
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-
       link.href = url;
       link.download = 'commission-reference.png';
       document.body.appendChild(link);
       link.click();
       link.remove();
 
-      // iPhone 등에서 다운로드가 지원되지 않는 경우 이미지 열기
-      setTimeout(function() {
-        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-          window.open(url, '_blank');
-        }
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        setTimeout(() => window.open(url, '_blank'), 500);
+      }
 
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-      }, 500);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       button.textContent = 'PNG 저장';
       button.disabled = false;
     }, 'image/png');
 
   } catch (error) {
-    alert('저장에 실패했어요. 페이지를 새로고침한 뒤 다시 시도해주세요.');
+    alert('저장에 실패했습니다. 새로고침 후 다시 시도해주세요.');
     button.textContent = 'PNG 저장';
     button.disabled = false;
   }
