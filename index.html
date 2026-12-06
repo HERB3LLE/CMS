@@ -35,10 +35,10 @@ button {
 }
 
 .canvas {
-  width: 1200px;
+  width: 1000px;
   height: 750px;
   background: white;
-  padding: 30px 50px;
+  padding: 30px 40px;
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -55,36 +55,34 @@ button {
 }
 
 .header h1 {
-  font-size: 27px;
+  font-size: 25px;
   margin: 0;
   letter-spacing: 2px;
 }
 
 .header p {
-  font-size: 11px;
+  font-size: 10px;
   margin: 0;
   color: #777;
 }
 
-/* 인물 사진 영역 */
+/* 인물 사진 + 설명 */
 .character-row {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 20px;
   height: 185px;
 }
 
 .character-photos {
-  width: 68%;
+  width: 62%;
   height: 175px;
   display: flex;
-  gap: 0;
   flex-shrink: 0;
 }
 
 .photo {
   position: relative;
-  width: 100%;
   height: 100%;
   border: 1.5px solid #222;
   display: flex;
@@ -140,6 +138,7 @@ button {
 
 .info {
   flex: 1;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -154,7 +153,7 @@ button {
 }
 
 .info h2 {
-  font-size: 22px;
+  font-size: 20px;
   margin: 0;
 }
 
@@ -172,19 +171,20 @@ button {
   background: transparent;
 }
 
-/* 의상 영역 */
+/* 의상 */
 .outfit {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 20px;
   height: 155px;
   border-top: 1px solid #ddd;
   padding-top: 12px;
 }
 
 .outfit .photo {
+  width: 62%;
   height: 140px;
-  width: 68%;
+  flex-shrink: 0;
 }
 
 .outfit .info {
@@ -201,6 +201,14 @@ button {
   letter-spacing: 1px;
 }
 
+@media (max-width: 1020px) {
+  .canvas {
+    transform: scale(calc((100vw - 30px) / 1000));
+    transform-origin: top left;
+    margin-bottom: calc((750px * ((100vw - 30px) / 1000)) - 750px);
+  }
+}
+
 @media print {
   body {
     background: white;
@@ -212,9 +220,10 @@ button {
   }
 
   .canvas {
-    width: 1200px;
+    width: 1000px;
     height: 750px;
     margin: 0;
+    transform: none;
   }
 }
 </style>
@@ -235,26 +244,25 @@ button {
     <p>CHARACTER / OUTFIT / DETAILS</p>
   </div>
 
-  <!-- 왼쪽 캐릭터 -->
+  <!-- 첫 번째 인물 사진 -->
   <section class="character-row">
-
     <div class="character-photos">
 
       <div class="photo">
         <div class="placeholder">
           <strong>LEFT</strong>
-          사진 추가
+          사진 1 추가
         </div>
-        <img alt="왼쪽 캐릭터">
+        <img alt="왼쪽 캐릭터 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
 
       <div class="photo">
         <div class="placeholder">
           <strong>RIGHT</strong>
-          사진 추가
+          사진 2 추가
         </div>
-        <img alt="오른쪽 캐릭터">
+        <img alt="오른쪽 캐릭터 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
       </div>
 
@@ -265,18 +273,16 @@ button {
       <h2 contenteditable="true">인물 사진</h2>
       <textarea placeholder="캐릭터 특징이나 설명을 적어주세요."></textarea>
     </div>
-
   </section>
 
-  <!-- 두 번째 인물 사진 영역 -->
+  <!-- 두 번째 인물 사진 -->
   <section class="character-row">
-
     <div class="character-photos">
 
       <div class="photo">
         <div class="placeholder">
           <strong>LEFT</strong>
-          사진 추가
+          사진 1 추가
         </div>
         <img alt="왼쪽 캐릭터 추가 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
@@ -285,7 +291,7 @@ button {
       <div class="photo">
         <div class="placeholder">
           <strong>RIGHT</strong>
-          사진 추가
+          사진 2 추가
         </div>
         <img alt="오른쪽 캐릭터 추가 사진">
         <input class="upload" type="file" accept="image/*" onchange="uploadImage(this)">
@@ -298,10 +304,9 @@ button {
       <h2 contenteditable="true">세부 특징</h2>
       <textarea placeholder="표정, 점 위치, 입매 등 추가 설명을 적어주세요."></textarea>
     </div>
-
   </section>
 
-  <!-- 의상 -->
+  <!-- 의상 사진 -->
   <section class="outfit">
 
     <div class="photo">
@@ -364,14 +369,14 @@ async function downloadPNG() {
   const target = document.getElementById("capture");
 
   if (typeof html2canvas === "undefined") {
-    alert("PNG 저장 기능을 불러오지 못했어요. 인쇄하기를 이용해 주세요.");
+    alert("PNG 저장 기능을 불러오지 못했어요.");
     return;
   }
 
   const canvas = await html2canvas(target, {
     backgroundColor: "#ffffff",
     scale: 2,
-    width: 1200,
+    width: 1000,
     height: 750
   });
 
@@ -380,7 +385,6 @@ async function downloadPNG() {
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
-
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
