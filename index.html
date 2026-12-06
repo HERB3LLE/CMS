@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commission Reference</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #f2f2f2;
+  color: #111;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+}
+
+.page {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.sub {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+button {
+  padding: 9px 12px;
+  border: 1px solid #222;
+  background: white;
+  cursor: pointer;
+}
+
+.character-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.character {
+  display: grid;
+  grid-template-columns: 1.5fr 0.85fr;
+  gap: 12px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1.35 / 1;
+  border: 2px solid #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+.photo.has-image img {
+  display: block;
+}
+
+.photo.has-image .placeholder {
+  display: none;
+}
+
+.placeholder {
+  color: #aaa;
+  text-align: center;
+  pointer-events: none;
+}
+
+.placeholder b {
+  display: block;
+  font-size: 25px;
+  font-weight: 300;
+}
+
+.placeholder span {
+  font-size: 10px;
+}
+
+.photo input {
+  display: none;
+}
+
+.change {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  padding: 5px;
+  background: white;
+  font-size: 9px;
+  opacity: 0;
+}
+
+.photo:hover .change,
+.photo.has-image .change {
+  opacity: 1;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bar {
+  width: 5px;
+  height: 22px;
+  background: #999;
+  flex-shrink: 0;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.side {
+  margin-top: auto;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.outfit {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 15px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.outfit .photo {
+  aspect-ratio: 3 / 1;
+}
+
+footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 9px;
+}
+
+@media(max-width:650px) {
+  body {
+    padding: 0;
+  }
+
+  .page {
+    padding: 18px 12px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .character-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .field input {
+    font-size: 13px;
+  }
+
+  .outfit {
+    grid-template-columns: 1fr 75px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<header>
+  <div>
+    <h1 contenteditable="true">CHARACTER REFERENCE</h1>
+    <div class="sub" contenteditable="true">
+      COMMISSION APPLICATION MATERIAL
+    </div>
+  </div>
+
+  <div>
+    <button onclick="window.print()">PDF 저장</button>
+    <button onclick="saveImage()">PNG 저장</button>
+  </div>
+</header>
+
+<div class="character-list">
+
+  <!-- 왼쪽 캐릭터 -->
+  <section class="character">
+
+    <label class="photo">
+      <input type="file" accept="image/*">
+      <img>
+      <div class="placeholder">
+        <b>＋</b>
+        <span>사진 넣기</span>
+      </div>
+      <span class="change">변경</span>
+    </label>
+
+    <div class="info">
+      <div class="field">
+        <i class="bar"></i>
+        <input value="노유나">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input value="W 입매">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input value="입꼬리">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input value="코 옆, 볼 점">
+      </div>
+
+      <div class="side" contenteditable="true">왼</div>
+    </div>
+
+  </section>
+
+  <!-- 오른쪽 캐릭터 -->
+  <section class="character">
+
+    <label class="photo">
+      <input type="file" accept="image/*">
+      <img>
+      <div class="placeholder">
+        <b>＋</b>
+        <span>사진 넣기</span>
+      </div>
+      <span class="change">변경</span>
+    </label>
+
+    <div class="info">
+      <div class="field">
+        <i class="bar"></i>
+        <input placeholder="캐릭터 이름">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input placeholder="특징 1">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input placeholder="특징 2">
+      </div>
+
+      <div class="field">
+        <i class="bar"></i>
+        <input placeholder="특징 3">
+      </div>
+
+      <div class="side" contenteditable="true">른</div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- 의상 -->
+<section class="outfit">
+
+  <label class="photo">
+    <input type="file" accept="image/*">
+    <img>
+    <div class="placeholder">
+      <b>＋</b>
+      <span>의상 사진 넣기</span>
+    </div>
+    <span class="change">변경</span>
+  </label>
+
+  <div class="side" contenteditable="true">
+    의상
+  </div>
+
+</section>
+
+<footer>
+  <span>CHARACTER DETAILS</span>
+  <span>PLEASE REFER TO THE IMAGES</span>
+</footer>
+
+</main>
+
+<script>
+/* 사진 업로드 */
+document.querySelectorAll(".photo").forEach(box => {
+  const input = box.querySelector("input");
+  const img = box.querySelector("img");
+
+  box.addEventListener("click", () => input.click());
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = e => {
+      img.src = e.target.result;
+      box.classList.add("has-image");
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
+
+/* PNG 저장 */
+async function saveImage() {
+  const page = document.querySelector(".page");
+
+  const canvas = document.createElement("canvas");
+  const scale = 2;
+
+  canvas.width = page.offsetWidth * scale;
+  canvas.height = page.offsetHeight * scale;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, page.offsetWidth, page.offsetHeight);
+
+  ctx.font = "bold 20px Arial";
+  ctx.fillStyle = "#111";
+  ctx.fillText(
+    document.querySelector("h1").innerText,
+    30, 55
+  );
+
+  const images = document.querySelectorAll(".photo");
+
+  for (const box of images) {
+    const img = box.querySelector("img");
+
+    if (!box.classList.contains("has-image")) continue;
+
+    const image = new Image();
+    image.src = img.src;
+
+    await new Promise(resolve => image.onload = resolve);
+
+    const rect = box.getBoundingClientRect();
+    const pageRect = page.getBoundingClientRect();
+
+    const x = rect.left - pageRect.left;
+    const y = rect.top - pageRect.top;
+
+    ctx.strokeStyle = "#111";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, rect.width, rect.height);
+
+    const ratio = Math.min(
+      (rect.width - 4) / image.width,
+      (rect.height - 4) / image.height
+    );
+
+    const w = image.width * ratio;
+    const h = image.height * ratio;
+
+    ctx.drawImage(
+      image,
+      x + (rect.width - w) / 2,
+      y + (rect.height - h) / 2,
+      w, h
+    );
+  }
+
+  const link = document.createElement("a");
+  link.download = "commission-reference.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+</script>
+
+</body>
+</html>
