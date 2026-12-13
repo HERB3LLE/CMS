@@ -37,10 +37,10 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 #canvas {
-  width: 1000px;
+  width: 900px;
   height: 750px;
   margin: 0 auto;
-  padding: 32px 38px;
+  padding: 32px 30px;
   background: white;
   display: flex;
   flex-direction: column;
@@ -76,7 +76,7 @@ button { cursor: pointer; font-family: inherit; }
 
 .section {
   display: flex;
-  gap: 22px;
+  gap: 16px;
   height: 195px;
   min-height: 0;
   flex-shrink: 0;
@@ -110,6 +110,14 @@ button { cursor: pointer; font-family: inherit; }
 
 .photo-area.outfit {
   width: 270px;
+  height: 180px;
+  border: 1px solid #ddd;
+  flex-shrink: 0;
+}
+
+/* 전신 사진 칸 */
+.photo-area.fullbody {
+  width: 140px;
   height: 180px;
   border: 1px solid #ddd;
   flex-shrink: 0;
@@ -324,6 +332,13 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .menu-button.delete { color: #c44; }
+
+@media (max-width: 920px) {
+  body {
+    padding: 10px;
+    overflow-x: auto;
+  }
+}
 </style>
 </head>
 
@@ -341,6 +356,7 @@ button { cursor: pointer; font-family: inherit; }
     <span>CHARACTER DATA</span>
   </div>
 
+  <!-- 왼 캐릭터 -->
   <section class="section">
     <div class="photo-pair">
       <div class="photo-area" onclick="handlePhotoClick(this)">
@@ -359,13 +375,21 @@ button { cursor: pointer; font-family: inherit; }
     <div class="info">
       <div class="section-title">
         <input value="왼 / A">
-        <span></span>
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
       <div class="text-display"></div>
     </div>
+
+    <div class="photo-area fullbody" onclick="handlePhotoClick(this)">
+      <img alt="왼 전신 사진">
+      <div class="placeholder">
+        <strong>＋</strong>전신 사진
+      </div>
+      <input type="file" accept="image/*" onchange="loadPhoto(this)">
+    </div>
   </section>
 
+  <!-- 른 캐릭터 -->
   <section class="section">
     <div class="photo-pair">
       <div class="photo-area" onclick="handlePhotoClick(this)">
@@ -384,13 +408,21 @@ button { cursor: pointer; font-family: inherit; }
     <div class="info">
       <div class="section-title">
         <input value="른 / B">
-        <span></span>
       </div>
       <textarea placeholder="외관 특징이나 참고할 내용을 적어주세요."></textarea>
       <div class="text-display"></div>
     </div>
+
+    <div class="photo-area fullbody" onclick="handlePhotoClick(this)">
+      <img alt="른 전신 사진">
+      <div class="placeholder">
+        <strong>＋</strong>전신 사진
+      </div>
+      <input type="file" accept="image/*" onchange="loadPhoto(this)">
+    </div>
   </section>
 
+  <!-- 의상 -->
   <section class="section">
     <div class="photo-area outfit" onclick="handlePhotoClick(this)">
       <img alt="의상 자료">
@@ -474,6 +506,18 @@ const preview = document.getElementById('preview');
 const ctx = preview.getContext('2d');
 const zoomInput = document.getElementById('zoom');
 
+function getDimensions(area) {
+  if (area.classList.contains('outfit')) {
+    return { width: 270, height: 180 };
+  }
+
+  if (area.classList.contains('fullbody')) {
+    return { width: 140, height: 180 };
+  }
+
+  return { width: 180, height: 180 };
+}
+
 function openUpload(area) {
   area.querySelector('input[type="file"]').click();
 }
@@ -502,8 +546,9 @@ function loadPhoto(input) {
   currentArea = input.closest('.photo-area');
   currentFileInput = input;
 
-  targetWidth = currentArea.classList.contains('outfit') ? 270 : 180;
-  targetHeight = 180;
+  const dimensions = getDimensions(currentArea);
+  targetWidth = dimensions.width;
+  targetHeight = dimensions.height;
 
   const reader = new FileReader();
 
@@ -642,8 +687,9 @@ function editExistingPhoto() {
   currentArea = selectedPhotoArea;
   currentFileInput = null;
 
-  targetWidth = selectedPhotoArea.classList.contains('outfit') ? 270 : 180;
-  targetHeight = 180;
+  const dimensions = getDimensions(selectedPhotoArea);
+  targetWidth = dimensions.width;
+  targetHeight = dimensions.height;
 
   closePhotoMenu();
 
@@ -710,7 +756,7 @@ async function saveImage() {
       {
         scale: 3,
         backgroundColor: '#ffffff',
-        width: 1000,
+        width: 900,
         height: 750,
         useCORS: true,
         imageTimeout: 0,
